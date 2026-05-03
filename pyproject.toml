@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "SimpleSocketServer"
+version = "2026.04.01"
+dependencies = [
+]
+requires-python = ">=3.8"
+authors = [
+  {name = "Ulmer Robert", email = "robert.ulmer@lr.htlweiz.at"},
+]
+maintainers = [
+  {name = "Ulmer Robert", email = "robert.ulmer@lr.htlweiz.at"},
+]
+description = "A very simple Socket Server"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E.*"]
+keywords = ["network", "socket", "server", "python" ]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python"
+]
+
+[project.optional-dependencies]
+dev = [
+  "black",
+  "isort",
+  "basedpyright",
+  "pytest",
+]
+
+[project.urls]
+Homepage = "https://htlweiz.at"
+Documentation = "https://readthedocs.org"
+Repository = "https://github.com/hifigraz/SimpleSocketServer"
+
+[project.scripts]
+start_simple_socket_server = "SimpleSocketServer:main"
+
+[project.dev-scripts]
+debug_simple_socket_server = "SimpleSocketServer:main"
+
