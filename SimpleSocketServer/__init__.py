@@ -15,9 +15,9 @@ class MyRequestHandler(BaseRequestHandler):
                 self.request.sendall(b"Prompt: ")
                 all_data = b""
                 while True:
-                    raw_data:bytearray = bytearray(self.request.recv(1024))
+                    raw_data: bytearray = bytearray(self.request.recv(1024))
                     print(f"This is the raw data: {raw_data}")
-                    all_data+= raw_data
+                    all_data += raw_data
                     if b"\r\n" in all_data:
                         break
                 all_data_string = all_data.decode("utf-8").strip()
@@ -27,10 +27,14 @@ class MyRequestHandler(BaseRequestHandler):
                     break
                 if all_data_string.lower().startswith("whisper"):
                     print("Got command whisper")
-                    self.request.sendall(f"whisper: {all_data_string[7:].lower()}\r\n".encode())
+                    self.request.sendall(
+                        f"whisper: {all_data_string[7:].lower()}\r\n".encode()
+                    )
                 elif all_data_string.lower().startswith("shout"):
                     print("Got command shout")
-                    self.request.sendall(f"SHOUTING!!! {all_data_string.upper()}\r\n".encode())
+                    self.request.sendall(
+                        f"SHOUTING!!! {all_data_string.upper()}\r\n".encode()
+                    )
                 else:
                     self.request.sendall(f"Echo: {all_data_string}\r\n".encode())
         except Exception as e:
