@@ -17,7 +17,7 @@ maintainers = [
 description = "A very simple Socket Server"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICEN[CS]E.*"]
+license-files = ["LICENSE.*"]
 keywords = ["network", "socket", "server", "python" ]
 classifiers = [
   "Development Status :: 4 - Beta",
